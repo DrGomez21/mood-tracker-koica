@@ -58,40 +58,50 @@ const getTabBarIcon = (routeName, focused) => {
   return 'ellipse-outline'; // Icono por defecto si no coincide con ninguna ruta
 }
 
-function HomeStack() {
+// function HomeStack() {
+//   return (
+//     <Stack.Navigator screenOptions={{ headerShown: false }}>
+//       <Stack.Screen name="Home" component={HomeScreenWithLayout} />
+//       <Stack.Screen name="AddMood" component={AddMoodScreenWithLayout} />
+//       <Stack.Screen name="Detail" component={DetailScreenWithLayout} />
+//     </Stack.Navigator>
+//   )
+// }
+
+function TabNavigation() {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="Home" component={HomeScreenWithLayout} />
-      <Stack.Screen name="AddMood" component={AddMoodScreenWithLayout} />
-      <Stack.Screen name="Detail" component={DetailScreenWithLayout} />
-    </Stack.Navigator>
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        TabBarActiveTintColor: MyTheme.colors.primary,
+        animation: 'shift',
+        tabBarLabelPosition: 'beside-icon',
+        tabBarStyle: {
+          height: 72,
+          elevation: 0,
+          borderTopWidth: 0,
+          shadowOpacity: 0, // Para iOS
+        },
+        tabBarIcon: ({ focused, color, size }) => {
+          return <Ionicons name={getTabBarIcon(route.name, focused)} size={size || 24} color={color} />;
+        },
+      })}
+    >
+      <Tab.Screen name="Inicio" component={HomeScreenWithLayout} />
+      <Tab.Screen name="Historial" component={HistoryScreenWithLayout} />
+      <Tab.Screen name="Stats" component={StatsScreenWithLayout} />
+    </Tab.Navigator>
   )
 }
 
 export default function App() {
   return (
     <NavigationContainer theme={MyTheme}>
-      <Tab.Navigator
-        screenOptions={({ route }) => ({
-          headerShown: false,
-          TabBarActiveTintColor: MyTheme.colors.primary,
-          animation: 'shift',
-          tabBarLabelPosition: 'beside-icon',
-          tabBarStyle: {
-            height: 72,
-            elevation: 0,
-            borderTopWidth: 0,
-            shadowOpacity: 0, // Para iOS
-          },
-          tabBarIcon: ({ focused, color, size }) => {
-            return <Ionicons name={getTabBarIcon(route.name, focused)} size={size || 24} color={color} />;
-          },
-        })}
-      >
-        <Tab.Screen name="Inicio" component={HomeStack} />
-        <Tab.Screen name="Historial" component={HistoryScreenWithLayout} />
-        <Tab.Screen name="Stats" component={StatsScreenWithLayout} />
-      </Tab.Navigator>
+      <Stack.Navigator screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="Home" component={TabNavigation} />
+        <Stack.Screen name="AddMood" component={AddMoodScreenWithLayout} />
+        <Stack.Screen name="Detail" component={DetailScreenWithLayout} />
+      </Stack.Navigator>
     </NavigationContainer>
   );
 }
