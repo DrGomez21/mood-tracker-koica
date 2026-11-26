@@ -58,16 +58,6 @@ const getTabBarIcon = (routeName, focused) => {
   return 'ellipse-outline'; // Icono por defecto si no coincide con ninguna ruta
 }
 
-// function HomeStack() {
-//   return (
-//     <Stack.Navigator screenOptions={{ headerShown: false }}>
-//       <Stack.Screen name="Home" component={HomeScreenWithLayout} />
-//       <Stack.Screen name="AddMood" component={AddMoodScreenWithLayout} />
-//       <Stack.Screen name="Detail" component={DetailScreenWithLayout} />
-//     </Stack.Navigator>
-//   )
-// }
-
 function TabNavigation() {
   return (
     <Tab.Navigator
