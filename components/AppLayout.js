@@ -4,21 +4,24 @@ import {
   StyleSheet,
   Dimensions,
   StatusBar,
+  useColorScheme,
 } from 'react-native';
 
-import { useTheme } from '@react-navigation/native';
+import { ColorTheme } from '../constants/ColorTheme';
 
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 export default function AppLayout({ children }) {
-  const { colors } = useTheme();
+
+  const colorScheme = useColorScheme();
+
+  const colors = ColorTheme[colorScheme ?? 'light'];
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.screen}>
+      <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]}>
         <StatusBar
-          barStyle="dark-content"
-          backgroundColor={colors.background}
+          barStyle="auto"
         />
 
         <View style={styles.container}>{children}</View>
