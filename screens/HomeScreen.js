@@ -1,76 +1,38 @@
-import { View, Text, StyleSheet, Pressable, FlatList, TouchableOpacity } from 'react-native';
-import MainMoodCard from '../components/MainMoodCard';
-import MoodCard from '../components/MoodCard';
-import { Ionicons } from '@expo/vector-icons';
+import { View, Text, StyleSheet, Pressable, FlatList, TouchableOpacity, useColorScheme, Image } from 'react-native';
+import { ColorTheme } from '../constants/ColorTheme';
+
+import { Feather } from '@expo/vector-icons';
 
 const HomeScreen = ({ navigation }) => {
 
-  const data = [
-    {
-      id: '1',
-      mood: 'Neutral',
-      date: '7 nov · 14:30',
-      activities: ['Trabajo', 'Estudio'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-      id: '2',
-      mood: 'Mal',
-      date: '6 nov · 14:30',
-      activities: ['Trabajo'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-      id: '3',
-      mood: 'Excelente',
-      date: '5 nov · 14:30',
-      activities: ['Trabajo', 'Ocio', 'Deporte'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-    {
-      id: '4',
-      mood: 'Calmado',
-      date: '4 nov · 14:30',
-      activities: ['Trabajo', 'Amigos'],
-      description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-    },
-  ]
+  const colorScheme = useColorScheme();
+  const colors = ColorTheme[colorScheme ?? 'light'];
+
 
   return (
     <View style={styles.container}>
 
-      <View style={styles.containerHeader}>
-        <Text style={styles.sectionHeader}>Hola, Diego 👋🏼</Text>
-        <Text style={styles.sectionSubtitle}>Domingo 8 de Noviembre</Text>
-      </View>
+      <View style={[styles.containerHeader, { backgroundColor: '#30459D' }]}>
 
-      <MainMoodCard />
+        <Text style={[ { color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¡Hola, name!</Text>
+        <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¿Cómo te sientes?</Text>
 
-      <View style={styles.containerTitle}>
-        <Text style={styles.sectionTitle}>Últimos registros</Text>
-        <Pressable onPress={() => console.log('Ver todos presionado')}>
-          <Text style={styles.textButton}>Ver todos</Text>
+        <Pressable style={({ pressed }) => [
+          styles.primaryButton,
+          { backgroundColor: pressed ? colors.buttonPressed : colors.button, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }
+        ]}>
+          <Text style={[styles.textButton, { color: colors.buttonText }]}>Viajar en mis emociones</Text>
+          <Feather name="chevron-right" size={20} color={colors.buttonText} style={{ marginLeft: 8 }} />
         </Pressable>
+
+        <Image
+          source={require('../assets/hand-home.png')}
+          style={{ height: 171, width: '100%', position: 'absolute', bottom: -42, right: -55, zIndex: -10 }}
+        />
+
       </View>
 
-      <FlatList
-        data={data}
-        renderItem={({ item }) => (
-          <View style={{ marginBottom: 16 }}>
-            <MoodCard mood={item} />
-          </View>
-        )}
-        keyExtractor={(item) => item.id}
-        style={{ width: '100%' }}
-      />
-
-      <TouchableOpacity
-        style={styles.fab}
-        onPress={() => navigation.navigate('AddMood')}
-        activeOpacity={0.8}
-      >
-        <Ionicons name="add" size={32} color="#FFFFFF" />
-      </TouchableOpacity>
+      <Text style={[styles.title, { marginTop: 16, color: colors.text }]}>Registros de hoy</Text>
 
     </View>
   );
@@ -86,15 +48,19 @@ const styles = StyleSheet.create({
 
   containerHeader: {
     flexDirection: 'column',
-    justifyContent: 'flex-start',
+    height: '30%',
+    width: '100%',
+    justifyContent: 'start',
     alignItems: 'flex-start',
-    gap: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 32,
+    borderRadius: 20,
+    overflow: 'hidden',
   },
 
-  sectionHeader: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: '#1B1B1F',
+  title: {
+    fontSize: 16,
+    fontWeight: '700',
   },
 
   sectionSubtitle: {
@@ -102,23 +68,16 @@ const styles = StyleSheet.create({
     color: '#6B6B75',
   },
 
-  containerTitle: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  primaryButton: {
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 99,
     alignItems: 'center',
-    width: '100%',
   },
-
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: '#1B1B1F',
-  },
-
   textButton: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#7363BF',
+    fontWeight: '400',
+    lineHeight: 20,
   },
 
   fab: {
