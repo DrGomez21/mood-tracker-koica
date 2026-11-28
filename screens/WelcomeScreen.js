@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, useColorScheme, Image, Pressable } from 'react-
 // Importar temas de colores
 import { ColorTheme } from '../constants/ColorTheme';
 
-const WelcomeScreen = () => {
+const WelcomeScreen = ({ navigation }) => {
 
   // Establecer tema de color
   const colorScheme = useColorScheme();
@@ -32,7 +32,7 @@ const WelcomeScreen = () => {
           styles.primaryButton,
           { backgroundColor: pressed ? colors.buttonPressed : colors.button, position: 'absolute', bottom: 32, width: '100%' }
         ]}
-        onPress={() => console.log('Empezar presionado')}
+        onPress={() => navigation.navigate('Onboarding')}
       >
         <Text style={[styles.textButton, { color: colors.buttonText }]}>Empezar</Text>
       </Pressable>
