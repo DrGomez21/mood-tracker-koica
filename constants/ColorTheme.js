@@ -1,3 +1,4 @@
+import { DefaultTheme, DarkTheme } from '@react-navigation/native';
 
 const Light = {
   neutral: {
@@ -77,6 +78,28 @@ const createTheme = (palette) => ({
 export const ColorTheme = {
   light: createTheme(Light),
   dark: createTheme(Dark),
+};
+
+export const NavigationTheme = {
+  light: {
+    ...DefaultTheme,
+    colors: {
+      ...DefaultTheme.colors,
+      ...ColorTheme.light,
+      primary: ColorTheme.light.accent,
+      card: ColorTheme.light.surface,
+    },
+  },
+
+  dark: {
+    ...DarkTheme,
+    colors: {
+      ...DarkTheme.colors,
+      ...ColorTheme.dark,
+      primary: ColorTheme.dark.accent,
+      card: ColorTheme.dark.surface,
+    },
+  },
 };
 
 export default ColorTheme;
