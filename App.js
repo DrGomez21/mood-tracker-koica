@@ -14,7 +14,7 @@ import AppLayout from './components/AppLayout';
 
 // Pantallas
 import HomeScreen from './screens/HomeScreen';
-import StatsScreen from './screens/StatsScreen';
+import ProfileScreen from './screens/ProfileScreen';
 import JournalScreen from './screens/JournalScreen';
 import AddMoodScreen from './screens/AddMoodScreen';
 import DetailScreen from './screens/EntryDetailScreen';
@@ -38,7 +38,7 @@ function withAppLayout(Component) {
 }
 
 const HomeScreenWithLayout = withAppLayout(HomeScreen);
-const StatsScreenWithLayout = withAppLayout(StatsScreen);
+const ProfileScreenWithLayout = withAppLayout(ProfileScreen);
 const JournalScreenWithLayout = withAppLayout(JournalScreen);
 const AddMoodScreenWithLayout = withAppLayout(AddMoodScreen);
 const DetailScreenWithLayout = withAppLayout(DetailScreen);
@@ -68,14 +68,13 @@ function TabNavigation() {
       screenOptions={({ route }) => ({
         headerShown: false,
         animation: 'shift',
-        tabBarLabelPosition: 'beside-icon',
 
         tabBarActiveTintColor: colors.tabActive,
         tabBarInactiveTintColor: colors.tabInactive,
 
         tabBarStyle: {
           backgroundColor: colors.tabBar,
-          height: 72,
+          height: 80,
           elevation: 0,
           borderTopWidth: 0,
           shadowOpacity: 0, // Para iOS
@@ -90,8 +89,8 @@ function TabNavigation() {
       })}
     >
       <Tab.Screen name="Inicio" component={HomeScreenWithLayout} />
-      <Tab.Screen name="Journal" component={JournalScreenWithLayout} />
-      <Tab.Screen name="Stats" component={StatsScreenWithLayout} />
+      <Tab.Screen name="Diario" component={JournalScreenWithLayout} />
+      <Tab.Screen name="Perfil" component={ProfileScreenWithLayout} />
     </Tab.Navigator>
   )
 }
