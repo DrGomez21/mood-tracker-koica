@@ -1,20 +1,40 @@
+import React, { useState, useEffect } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View, Text, StyleSheet, Pressable, FlatList, TouchableOpacity, useColorScheme, Image } from 'react-native';
 import { ColorTheme } from '../constants/ColorTheme';
 
 import { Feather } from '@expo/vector-icons';
+
+const data = [] // También viene del async storage. solo para pruebas de diseño es este array.
 
 const HomeScreen = ({ navigation }) => {
 
   const colorScheme = useColorScheme();
   const colors = ColorTheme[colorScheme ?? 'light'];
 
+  const [userName, setUserName] = useState('');
+
+  useEffect(() => {
+    const loadUserProfile = async () => {
+      try {
+        const jsonValue = await AsyncStorage.getItem('@user_profile');
+        if (jsonValue !== null) {
+          setUserName(jsonValue);
+        }
+      } catch (e) {
+        console.error('Error al leer el perfil de usuario:', e);
+      }
+    };
+
+    loadUserProfile();
+  }, []);
 
   return (
     <View style={styles.container}>
 
       <View style={[styles.containerHeader, { backgroundColor: '#30459D' }]}>
 
-        <Text style={[ { color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¡Hola, name!</Text>
+        <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¡Hola, {userName || '👋🏼'}!</Text>
         <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¿Cómo te sientes?</Text>
 
         <Pressable style={({ pressed }) => [
@@ -33,6 +53,41 @@ const HomeScreen = ({ navigation }) => {
       </View>
 
       <Text style={[styles.title, { marginTop: 16, color: colors.text }]}>Registros de hoy</Text>
+
+      <FlatList
+        data={data}
+        style={{ width: '100%', paddingHorizontal: 16 }}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={{
+              backgroundColor: colors.cardBackground,
+              borderRadius: 8,
+              marginBottom: 8,
+            }}
+            onPress={() => navigation.navigate('DetailScreen', { item })}
+          >
+            <Text style={{ color: colors.text }}>{item.title}</Text>
+            <Text style={{ color: colors.text }}>{item.description}</Text>
+          </TouchableOpacity>
+        )}
+        ListEmptyComponent={() => (
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+            <Image
+              source={require('../assets/Empty-state.png')}
+              style={{ width: '100%', resizeMode: 'contain' }}
+            />
+            <Text style={{ color: colors.textSecondary }}>Todavía no hay registros hoy.</Text>
+          </View>
+        )}
+      />
+
+      <TouchableOpacity
+        style={[styles.fab, { backgroundColor: colors.button }]}
+        onPress={() => navigation.navigate('AddMood')}
+      >
+        <Feather name="plus" size={24} color="#ffffff" />
+      </TouchableOpacity>
 
     </View>
   );
@@ -88,7 +143,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     right: 0, // Distancia desde la derecha
     bottom: 20, // Distancia desde abajo
-    backgroundColor: '#7363BF',
     borderRadius: 20,
     // Sombras para Android
     elevation: 10,
