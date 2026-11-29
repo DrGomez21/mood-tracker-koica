@@ -34,7 +34,7 @@ const HomeScreen = ({ navigation }) => {
 
       <View style={[styles.containerHeader, { backgroundColor: '#30459D' }]}>
 
-        <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¡Hola, {userName || '👋🏼'}!</Text>
+        <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¡Hola, {userName || ''}!</Text>
         <Text style={[{ color: '#ffffff', fontSize: 24, fontWeight: '600' }]}>¿Cómo te sientes?</Text>
 
         <Pressable style={({ pressed }) => [
