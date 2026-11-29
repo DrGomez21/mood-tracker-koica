@@ -15,7 +15,7 @@ import AppLayout from './components/AppLayout';
 // Pantallas
 import HomeScreen from './screens/HomeScreen';
 import StatsScreen from './screens/StatsScreen';
-import HistoryScreen from './screens/HistoryScreen';
+import JournalScreen from './screens/JournalScreen';
 import AddMoodScreen from './screens/AddMoodScreen';
 import DetailScreen from './screens/EntryDetailScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
@@ -39,7 +39,7 @@ function withAppLayout(Component) {
 
 const HomeScreenWithLayout = withAppLayout(HomeScreen);
 const StatsScreenWithLayout = withAppLayout(StatsScreen);
-const HistoryScreenWithLayout = withAppLayout(HistoryScreen);
+const JournalScreenWithLayout = withAppLayout(JournalScreen);
 const AddMoodScreenWithLayout = withAppLayout(AddMoodScreen);
 const DetailScreenWithLayout = withAppLayout(DetailScreen);
 const WelcomeScreenWithLayout = withAppLayout(WelcomeScreen);
@@ -90,7 +90,7 @@ function TabNavigation() {
       })}
     >
       <Tab.Screen name="Inicio" component={HomeScreenWithLayout} />
-      <Tab.Screen name="Historial" component={HistoryScreenWithLayout} />
+      <Tab.Screen name="Journal" component={JournalScreenWithLayout} />
       <Tab.Screen name="Stats" component={StatsScreenWithLayout} />
     </Tab.Navigator>
   )
