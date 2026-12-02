@@ -50,7 +50,7 @@ const JournalScreen = () => {
               source={require('../assets/Empty-state.png')}
               style={{ width: '100%', resizeMode: 'contain' }}
             />
-            <Text style={{ color: colors.textSecondary }}>Todavía no hay registros hoy.</Text>
+            <Text style={{ color: colors.textSecondary, textAlign: 'center' }}>Cuando agregues registros, podés acompañarlos con reflexiones y fotos.</Text>
           </View>
         )}
       />
