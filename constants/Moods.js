@@ -1,9 +1,9 @@
 export const SLIDER_MOODS = [
-  { id: 0, label: 'Muy Mal', color: '#FF5964', asset: require('../assets/moods/muy-mal.png') },
-  { id: 1, label: 'Mal', color: '#FF9F1C', asset: require('../assets/moods/mal.png') },
-  { id: 2, label: 'Tranquilo', color: '#FFD166', asset: require('../assets/moods/tranquilo.png') },
-  { id: 3, label: 'Bien', color: '#00FF00', asset: require('../assets/moods/bien.png') },
-  { id: 4, label: 'Excelente', color: '#32CD32', asset: require('../assets/moods/excelente.png') },
+  { id: 0, label: 'Muy Mal', color: '#FF5964', asset: require('../assets/moods/muy-mal.png'), backgroundColor: '#FFDDEB' },
+  { id: 1, label: 'Mal', color: '#FF9F1C', asset: require('../assets/moods/mal.png'), backgroundColor: '#FFEECF44' },
+  { id: 2, label: 'Tranquilo', color: '#725AFF', asset: require('../assets/moods/tranquilo.png'), backgroundColor: '#CBC5ED' },
+  { id: 3, label: 'Bien', color: '#a6446d', asset: require('../assets/moods/bien.png'), backgroundColor: '#FFDDEB' },
+  { id: 4, label: 'Excelente', color: '#FF9F1C', asset: require('../assets/moods/excelente.png'), backgroundColor: '#FFEECF' },
 ];
 
 export const MOODS = [
