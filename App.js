@@ -20,6 +20,7 @@ import AddMoodScreen from './screens/AddMoodScreen';
 import DetailScreen from './screens/EntryDetailScreen';
 import WelcomeScreen from './screens/WelcomeScreen';
 import OnboardingScreen from './screens/OnboardingScreen';
+import MoodReflectionScreen from './screens/MoodReflectionScreen';
 
 // Evita que la pantalla de carga se oculte automáticamente
 SplashScreen.preventAutoHideAsync(); 
@@ -44,6 +45,7 @@ const AddMoodScreenWithLayout = withAppLayout(AddMoodScreen);
 const DetailScreenWithLayout = withAppLayout(DetailScreen);
 const WelcomeScreenWithLayout = withAppLayout(WelcomeScreen);
 const OnboardingScreenWithLayout = withAppLayout(OnboardingScreen);
+const MoodReflectionScreenWithLayout = withAppLayout(MoodReflectionScreen);
 
 const getTabBarIcon = (routeName, focused) => {
   if (routeName === 'Inicio') {
@@ -137,6 +139,7 @@ export default function App() {
         <Stack.Screen name="Onboarding" component={OnboardingScreenWithLayout} />
         <Stack.Screen name="Home" component={TabNavigation} />
         <Stack.Screen name="AddMood" component={AddMoodScreenWithLayout} />
+        <Stack.Screen name="MoodReflection" component={MoodReflectionScreenWithLayout} />
         <Stack.Screen name="Detail" component={DetailScreenWithLayout} />
       </Stack.Navigator>
     </NavigationContainer>
