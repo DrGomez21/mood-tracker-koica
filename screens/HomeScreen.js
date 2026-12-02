@@ -1,11 +1,21 @@
-import React, { useState, useEffect } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { View, Text, StyleSheet, Pressable, FlatList, TouchableOpacity, useColorScheme, Image } from 'react-native';
-import { ColorTheme } from '../constants/ColorTheme';
+import React, { useState, useEffect, useCallback } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  Pressable,
+  FlatList,
+  TouchableOpacity,
+  useColorScheme,
+  Image
+} from 'react-native';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 import { Feather } from '@expo/vector-icons';
 
-const data = [] // También viene del async storage. solo para pruebas de diseño es este array.
+import { ColorTheme } from '../constants/ColorTheme';
+import MoodItemCard from '../components/MoodItemCard';
 
 const HomeScreen = ({ navigation }) => {
 
@@ -13,6 +23,28 @@ const HomeScreen = ({ navigation }) => {
   const colors = ColorTheme[colorScheme ?? 'light'];
 
   const [userName, setUserName] = useState('');
+  const [entries, setEntries] = useState([]);
+
+  const loadEntries = useCallback(async () => {
+    try {
+      const data = await AsyncStorage.getItem('@mood_entries');
+
+      const savedEntries = data
+        ? JSON.parse(data)
+        : [];
+
+      const today = new Date().toDateString();
+
+      const todayEntries = savedEntries.filter(entry => {
+        return new Date(entry.date).toDateString() === today;
+      });
+
+      setEntries(todayEntries);
+
+    } catch (error) {
+      console.error('Error al recuperar registros:', error);
+    }
+  }, []);
 
   useEffect(() => {
     const loadUserProfile = async () => {
@@ -28,6 +60,12 @@ const HomeScreen = ({ navigation }) => {
 
     loadUserProfile();
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadEntries();
+    }, [loadEntries])
+  );
 
   return (
     <View style={styles.container}>
@@ -55,29 +93,43 @@ const HomeScreen = ({ navigation }) => {
       <Text style={[styles.title, { marginTop: 16, color: colors.text }]}>Registros de hoy</Text>
 
       <FlatList
-        data={data}
-        style={{ width: '100%', paddingHorizontal: 16 }}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            style={{
-              backgroundColor: colors.cardBackground,
-              borderRadius: 8,
-              marginBottom: 8,
-            }}
-            onPress={() => navigation.navigate('DetailScreen', { item })}
-          >
-            <Text style={{ color: colors.text }}>{item.title}</Text>
-            <Text style={{ color: colors.text }}>{item.description}</Text>
-          </TouchableOpacity>
+        data={entries}
+        style={{
+          width: '100%',
+          flex: 1,
+        }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingBottom: 96,
+        }}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={(item) => item.id.toString()}
+
+        ItemSeparatorComponent={() => (
+          <View style={{ height: 16 }} />
         )}
+
+        renderItem={({ item }) => (
+          <MoodItemCard
+            entry={item}
+            onPress={() => {
+              navigation.navigate('Detail', {
+                entry: item,
+              });
+            }}
+          />
+        )}
+
         ListEmptyComponent={() => (
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
+          <View style={styles.emptyState}>
             <Image
               source={require('../assets/Empty-state.png')}
-              style={{ width: '100%', resizeMode: 'contain' }}
+              style={styles.emptyImage}
             />
-            <Text style={{ color: colors.textSecondary }}>Todavía no hay registros hoy.</Text>
+
+            <Text style={{ color: colors.textSecondary }}>
+              Todavía no hay registros hoy.
+            </Text>
           </View>
         )}
       />
@@ -151,6 +203,19 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.18,
     shadowRadius: 6,
+  },
+  emptyState: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    gap: 16,
+  },
+
+  emptyImage: {
+    width: '100%',
+    height: 200,
+    resizeMode: 'contain',
   },
 });
 
