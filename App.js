@@ -7,7 +7,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useColorScheme } from 'react-native';
 import { NavigationTheme } from './constants/ColorTheme';
 
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, Feather } from '@expo/vector-icons';
 
 // Layout
 import AppLayout from './components/AppLayout';
@@ -49,13 +49,13 @@ const MoodReflectionScreenWithLayout = withAppLayout(MoodReflectionScreen);
 
 const getTabBarIcon = (routeName, focused) => {
   if (routeName === 'Inicio') {
-    return focused ? 'home' : 'home-outline';
+    return focused ? 'home' : 'home';
   }
-  else if (routeName === 'Stats') {
-    return focused ? 'stats-chart' : 'stats-chart-outline';
+  else if (routeName === 'Diario') {
+    return focused ? 'book' : 'book';
   }
-  else if (routeName === 'Historial') {
-    return focused ? 'time' : 'time-outline';
+  else if (routeName === 'Perfil') {
+    return focused ? 'user' : 'user';
   }
 
   return 'ellipse-outline'; // Icono por defecto si no coincide con ninguna ruta
@@ -82,7 +82,7 @@ function TabNavigation() {
           shadowOpacity: 0, // Para iOS
         },
         tabBarIcon: ({ focused, color, size }) => {
-          return <Ionicons
+          return <Feather
             name={getTabBarIcon(route.name, focused)}
             size={size || 24}
             color={color}
