@@ -21,7 +21,14 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-splash-screen"
+      "expo-splash-screen",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permitir que Kunu utilice la cámara para agregar fotografías a tus reflexiones.",
+          "microphonePermission": false
+        }
+      ]
     ]
   }
 }
