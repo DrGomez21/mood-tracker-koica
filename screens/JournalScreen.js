@@ -1,13 +1,41 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, StyleSheet, Image, useColorScheme, FlatList } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from '@react-navigation/native';
 import { ColorTheme } from '../constants/ColorTheme';
+
+import DiaryItemCard from '../components/DiaryItemCard';
+import { SLIDER_MOODS } from '../constants/Moods';
 
 const data = [] // También viene del async storage. solo para pruebas de diseño es este array.
 
-const JournalScreen = () => {
+const JournalScreen = ({ navigation }) => {
 
   const colorScheme = useColorScheme();
   const colors = ColorTheme[colorScheme ?? 'light'];
+
+  const [entries, setEntries] = useState([]);
+
+  const loadEntries = useCallback(async () => {
+    try {
+      const data = await AsyncStorage.getItem('@mood_entries');
+
+      const savedEntries = data
+        ? JSON.parse(data)
+        : [];
+
+      setEntries(savedEntries);
+
+    } catch (error) {
+      console.error('Error al recuperar registros:', error);
+    }
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      loadEntries();
+    }, [loadEntries])
+  );
 
 
   return (
@@ -28,21 +56,25 @@ const JournalScreen = () => {
       <Text style={[styles.title, { marginTop: 16, color: colors.text }]}>Reflexiones</Text>
 
       <FlatList
-        data={data}
-        style={{ width: '100%', paddingHorizontal: 16 }}
-        keyExtractor={(item, index) => index.toString()}
+        data={entries}
+        style={{ width: '100%' }}
+        keyExtractor={(item) => item.id.toString()}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{
+          paddingBottom: 24,
+        }}
+        ItemSeparatorComponent={() => (
+          <View style={{ height: 16 }} />
+        )}
         renderItem={({ item }) => (
-          <TouchableOpacity
-            style={{
-              backgroundColor: colors.cardBackground,
-              borderRadius: 8,
-              marginBottom: 8,
-            }}
-            onPress={() => navigation.navigate('DetailScreen', { item })}
-          >
-            <Text style={{ color: colors.text }}>{item.title}</Text>
-            <Text style={{ color: colors.text }}>{item.description}</Text>
-          </TouchableOpacity>
+          <DiaryItemCard
+            entry={item}
+            onPress={() =>
+              navigation.navigate('Detail', {
+                entry: item,
+              })
+            }
+          />
         )}
         ListEmptyComponent={() => (
           <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', width: '100%' }}>
