@@ -30,7 +30,7 @@ const AddMoodScreen = ({ navigation }) => {
   };
 
   // Función para guardar el registro
-  const handleSave = () => {
+  const handleNext = () => {
 
     const entry = {
       id: Date.now().toString(),
@@ -40,7 +40,7 @@ const AddMoodScreen = ({ navigation }) => {
       date: new Date().toISOString(),
     };
 
-    console.log('Registro:', entry);
+    navigation.navigate('MoodReflection', { entry: entry })
   };
 
   return (
@@ -118,7 +118,7 @@ const AddMoodScreen = ({ navigation }) => {
 
         <Pressable
           accessibilityRole="button"
-          onPress={handleSave}
+          onPress={handleNext}
           style={({ pressed }) => [
             styles.saveButton,
             {
