@@ -78,7 +78,9 @@ const HomeScreen = ({ navigation }) => {
         <Pressable style={({ pressed }) => [
           styles.primaryButton,
           { backgroundColor: pressed ? colors.buttonPressed : colors.button, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }
-        ]}>
+        ]}
+          onPress={() => navigation.navigate('AddMood')}
+        >
           <Text style={[styles.textButton, { color: colors.buttonText }]}>Viajar en mis emociones</Text>
           <Feather name="chevron-right" size={20} color={colors.buttonText} style={{ marginLeft: 8 }} />
         </Pressable>

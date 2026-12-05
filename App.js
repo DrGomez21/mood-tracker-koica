@@ -92,7 +92,7 @@ function TabNavigation() {
     >
       <Tab.Screen name="Inicio" component={HomeScreenWithLayout} />
       <Tab.Screen name="Diario" component={JournalScreenWithLayout} />
-      <Tab.Screen name="Perfil" component={ProfileScreenWithLayout} />
+      {/* <Tab.Screen name="Perfil" component={ProfileScreenWithLayout} /> */}
     </Tab.Navigator>
   )
 }

@@ -62,8 +62,8 @@ const MoodReflectionScreen = ({ navigation, route }) => {
 
       if (!permission.granted) {
         Alert.alert(
-          'Permiso necesario',
-          'Debes permitir el acceso a la cámara.'
+          'Sin acceso a la cámara',
+          'Solo necesitamos permiso a la cámara para tomar fotos. Podés habilitarlo cuando quieras.'
         );
 
         return;
@@ -80,8 +80,8 @@ const MoodReflectionScreen = ({ navigation, route }) => {
 
     } catch (error) {
       Alert.alert(
-        'Error',
-        'No se pudo abrir la cámara.'
+        'Lo sentimos, ocurrió un error',
+        'No pudimos abrir la cámara. Por favor intenta de nuevo.'
       );
     }
   };
@@ -150,8 +150,8 @@ const MoodReflectionScreen = ({ navigation, route }) => {
       console.error('Error al guardar:', error);
 
       Alert.alert(
-        'Error',
-        'No se pudo guardar el registro.'
+        '¡Oops!, parece que algo salió mal',
+        'No se pudo guardar el registro. Por favor, intenta de nuevo.'
       );
 
     } finally {
